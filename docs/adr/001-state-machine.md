@@ -24,7 +24,7 @@
                        │  Biometric     │
                        │  Verification  │
                        └───────┬────────┘
-                                ▼
+                               ▼
                        ┌────────────────┐
                        │  Risk          │
                        │  Assessment    │
