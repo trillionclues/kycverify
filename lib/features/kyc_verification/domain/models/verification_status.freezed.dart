@@ -55,13 +55,14 @@ extension VerificationStatusPatterns on VerificationStatus {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Submitted value)?  submitted,TResult Function( QueryingCentralDb value)?  queryingCentralDb,TResult Function( IdentityRetrieved value)?  identityRetrieved,TResult Function( BiometricVerification value)?  biometricVerification,TResult Function( RiskAssessment value)?  riskAssessment,TResult Function( Approved value)?  approved,TResult Function( Rejected value)?  rejected,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Submitted value)?  submitted,TResult Function( QueryingCentralDb value)?  queryingCentralDb,TResult Function( IdentityRetrieved value)?  identityRetrieved,TResult Function( WatchlistScreening value)?  watchlistScreening,TResult Function( BiometricVerification value)?  biometricVerification,TResult Function( RiskAssessment value)?  riskAssessment,TResult Function( Approved value)?  approved,TResult Function( Rejected value)?  rejected,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case Submitted() when submitted != null:
 return submitted(_that);case QueryingCentralDb() when queryingCentralDb != null:
 return queryingCentralDb(_that);case IdentityRetrieved() when identityRetrieved != null:
-return identityRetrieved(_that);case BiometricVerification() when biometricVerification != null:
+return identityRetrieved(_that);case WatchlistScreening() when watchlistScreening != null:
+return watchlistScreening(_that);case BiometricVerification() when biometricVerification != null:
 return biometricVerification(_that);case RiskAssessment() when riskAssessment != null:
 return riskAssessment(_that);case Approved() when approved != null:
 return approved(_that);case Rejected() when rejected != null:
@@ -83,13 +84,14 @@ return rejected(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Submitted value)  submitted,required TResult Function( QueryingCentralDb value)  queryingCentralDb,required TResult Function( IdentityRetrieved value)  identityRetrieved,required TResult Function( BiometricVerification value)  biometricVerification,required TResult Function( RiskAssessment value)  riskAssessment,required TResult Function( Approved value)  approved,required TResult Function( Rejected value)  rejected,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Submitted value)  submitted,required TResult Function( QueryingCentralDb value)  queryingCentralDb,required TResult Function( IdentityRetrieved value)  identityRetrieved,required TResult Function( WatchlistScreening value)  watchlistScreening,required TResult Function( BiometricVerification value)  biometricVerification,required TResult Function( RiskAssessment value)  riskAssessment,required TResult Function( Approved value)  approved,required TResult Function( Rejected value)  rejected,}){
 final _that = this;
 switch (_that) {
 case Submitted():
 return submitted(_that);case QueryingCentralDb():
 return queryingCentralDb(_that);case IdentityRetrieved():
-return identityRetrieved(_that);case BiometricVerification():
+return identityRetrieved(_that);case WatchlistScreening():
+return watchlistScreening(_that);case BiometricVerification():
 return biometricVerification(_that);case RiskAssessment():
 return riskAssessment(_that);case Approved():
 return approved(_that);case Rejected():
@@ -107,13 +109,14 @@ return rejected(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Submitted value)?  submitted,TResult? Function( QueryingCentralDb value)?  queryingCentralDb,TResult? Function( IdentityRetrieved value)?  identityRetrieved,TResult? Function( BiometricVerification value)?  biometricVerification,TResult? Function( RiskAssessment value)?  riskAssessment,TResult? Function( Approved value)?  approved,TResult? Function( Rejected value)?  rejected,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Submitted value)?  submitted,TResult? Function( QueryingCentralDb value)?  queryingCentralDb,TResult? Function( IdentityRetrieved value)?  identityRetrieved,TResult? Function( WatchlistScreening value)?  watchlistScreening,TResult? Function( BiometricVerification value)?  biometricVerification,TResult? Function( RiskAssessment value)?  riskAssessment,TResult? Function( Approved value)?  approved,TResult? Function( Rejected value)?  rejected,}){
 final _that = this;
 switch (_that) {
 case Submitted() when submitted != null:
 return submitted(_that);case QueryingCentralDb() when queryingCentralDb != null:
 return queryingCentralDb(_that);case IdentityRetrieved() when identityRetrieved != null:
-return identityRetrieved(_that);case BiometricVerification() when biometricVerification != null:
+return identityRetrieved(_that);case WatchlistScreening() when watchlistScreening != null:
+return watchlistScreening(_that);case BiometricVerification() when biometricVerification != null:
 return biometricVerification(_that);case RiskAssessment() when riskAssessment != null:
 return riskAssessment(_that);case Approved() when approved != null:
 return approved(_that);case Rejected() when rejected != null:
@@ -134,12 +137,13 @@ return rejected(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String idNumber,  String idType,  DateTime timestamp)?  submitted,TResult Function( String idNumber,  int estimatedSeconds)?  queryingCentralDb,TResult Function( UserIdentity userIdentity)?  identityRetrieved,TResult Function( BiometricType biometricType,  double matchConfidence)?  biometricVerification,TResult Function( double riskScore,  List<RiskFactor> riskFactors)?  riskAssessment,TResult Function( String verificationId,  DateTime approvedAt,  Tier tier)?  approved,TResult Function( String reason,  DateTime rejectedAt,  bool canRetry)?  rejected,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String idNumber,  String idType,  DateTime timestamp)?  submitted,TResult Function( String idNumber,  int estimatedSeconds)?  queryingCentralDb,TResult Function( UserIdentity userIdentity)?  identityRetrieved,TResult Function( int checksCompleted,  int totalChecks)?  watchlistScreening,TResult Function( BiometricType biometricType,  double matchConfidence)?  biometricVerification,TResult Function( double riskScore,  List<RiskFactor> riskFactors)?  riskAssessment,TResult Function( String verificationId,  DateTime approvedAt,  Tier tier)?  approved,TResult Function( String reason,  DateTime rejectedAt,  bool canRetry)?  rejected,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Submitted() when submitted != null:
 return submitted(_that.idNumber,_that.idType,_that.timestamp);case QueryingCentralDb() when queryingCentralDb != null:
 return queryingCentralDb(_that.idNumber,_that.estimatedSeconds);case IdentityRetrieved() when identityRetrieved != null:
-return identityRetrieved(_that.userIdentity);case BiometricVerification() when biometricVerification != null:
+return identityRetrieved(_that.userIdentity);case WatchlistScreening() when watchlistScreening != null:
+return watchlistScreening(_that.checksCompleted,_that.totalChecks);case BiometricVerification() when biometricVerification != null:
 return biometricVerification(_that.biometricType,_that.matchConfidence);case RiskAssessment() when riskAssessment != null:
 return riskAssessment(_that.riskScore,_that.riskFactors);case Approved() when approved != null:
 return approved(_that.verificationId,_that.approvedAt,_that.tier);case Rejected() when rejected != null:
@@ -161,12 +165,13 @@ return rejected(_that.reason,_that.rejectedAt,_that.canRetry);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String idNumber,  String idType,  DateTime timestamp)  submitted,required TResult Function( String idNumber,  int estimatedSeconds)  queryingCentralDb,required TResult Function( UserIdentity userIdentity)  identityRetrieved,required TResult Function( BiometricType biometricType,  double matchConfidence)  biometricVerification,required TResult Function( double riskScore,  List<RiskFactor> riskFactors)  riskAssessment,required TResult Function( String verificationId,  DateTime approvedAt,  Tier tier)  approved,required TResult Function( String reason,  DateTime rejectedAt,  bool canRetry)  rejected,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String idNumber,  String idType,  DateTime timestamp)  submitted,required TResult Function( String idNumber,  int estimatedSeconds)  queryingCentralDb,required TResult Function( UserIdentity userIdentity)  identityRetrieved,required TResult Function( int checksCompleted,  int totalChecks)  watchlistScreening,required TResult Function( BiometricType biometricType,  double matchConfidence)  biometricVerification,required TResult Function( double riskScore,  List<RiskFactor> riskFactors)  riskAssessment,required TResult Function( String verificationId,  DateTime approvedAt,  Tier tier)  approved,required TResult Function( String reason,  DateTime rejectedAt,  bool canRetry)  rejected,}) {final _that = this;
 switch (_that) {
 case Submitted():
 return submitted(_that.idNumber,_that.idType,_that.timestamp);case QueryingCentralDb():
 return queryingCentralDb(_that.idNumber,_that.estimatedSeconds);case IdentityRetrieved():
-return identityRetrieved(_that.userIdentity);case BiometricVerification():
+return identityRetrieved(_that.userIdentity);case WatchlistScreening():
+return watchlistScreening(_that.checksCompleted,_that.totalChecks);case BiometricVerification():
 return biometricVerification(_that.biometricType,_that.matchConfidence);case RiskAssessment():
 return riskAssessment(_that.riskScore,_that.riskFactors);case Approved():
 return approved(_that.verificationId,_that.approvedAt,_that.tier);case Rejected():
@@ -184,12 +189,13 @@ return rejected(_that.reason,_that.rejectedAt,_that.canRetry);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String idNumber,  String idType,  DateTime timestamp)?  submitted,TResult? Function( String idNumber,  int estimatedSeconds)?  queryingCentralDb,TResult? Function( UserIdentity userIdentity)?  identityRetrieved,TResult? Function( BiometricType biometricType,  double matchConfidence)?  biometricVerification,TResult? Function( double riskScore,  List<RiskFactor> riskFactors)?  riskAssessment,TResult? Function( String verificationId,  DateTime approvedAt,  Tier tier)?  approved,TResult? Function( String reason,  DateTime rejectedAt,  bool canRetry)?  rejected,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String idNumber,  String idType,  DateTime timestamp)?  submitted,TResult? Function( String idNumber,  int estimatedSeconds)?  queryingCentralDb,TResult? Function( UserIdentity userIdentity)?  identityRetrieved,TResult? Function( int checksCompleted,  int totalChecks)?  watchlistScreening,TResult? Function( BiometricType biometricType,  double matchConfidence)?  biometricVerification,TResult? Function( double riskScore,  List<RiskFactor> riskFactors)?  riskAssessment,TResult? Function( String verificationId,  DateTime approvedAt,  Tier tier)?  approved,TResult? Function( String reason,  DateTime rejectedAt,  bool canRetry)?  rejected,}) {final _that = this;
 switch (_that) {
 case Submitted() when submitted != null:
 return submitted(_that.idNumber,_that.idType,_that.timestamp);case QueryingCentralDb() when queryingCentralDb != null:
 return queryingCentralDb(_that.idNumber,_that.estimatedSeconds);case IdentityRetrieved() when identityRetrieved != null:
-return identityRetrieved(_that.userIdentity);case BiometricVerification() when biometricVerification != null:
+return identityRetrieved(_that.userIdentity);case WatchlistScreening() when watchlistScreening != null:
+return watchlistScreening(_that.checksCompleted,_that.totalChecks);case BiometricVerification() when biometricVerification != null:
 return biometricVerification(_that.biometricType,_that.matchConfidence);case RiskAssessment() when riskAssessment != null:
 return riskAssessment(_that.riskScore,_that.riskFactors);case Approved() when approved != null:
 return approved(_that.verificationId,_that.approvedAt,_that.tier);case Rejected() when rejected != null:
@@ -412,6 +418,74 @@ $UserIdentityCopyWith<$Res> get userIdentity {
     return _then(_self.copyWith(userIdentity: value));
   });
 }
+}
+
+/// @nodoc
+
+
+class WatchlistScreening implements VerificationStatus {
+  const WatchlistScreening({required this.checksCompleted, required this.totalChecks});
+  
+
+ final  int checksCompleted;
+ final  int totalChecks;
+
+/// Create a copy of VerificationStatus
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$WatchlistScreeningCopyWith<WatchlistScreening> get copyWith => _$WatchlistScreeningCopyWithImpl<WatchlistScreening>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchlistScreening&&(identical(other.checksCompleted, checksCompleted) || other.checksCompleted == checksCompleted)&&(identical(other.totalChecks, totalChecks) || other.totalChecks == totalChecks));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,checksCompleted,totalChecks);
+
+@override
+String toString() {
+  return 'VerificationStatus.watchlistScreening(checksCompleted: $checksCompleted, totalChecks: $totalChecks)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $WatchlistScreeningCopyWith<$Res> implements $VerificationStatusCopyWith<$Res> {
+  factory $WatchlistScreeningCopyWith(WatchlistScreening value, $Res Function(WatchlistScreening) _then) = _$WatchlistScreeningCopyWithImpl;
+@useResult
+$Res call({
+ int checksCompleted, int totalChecks
+});
+
+
+
+
+}
+/// @nodoc
+class _$WatchlistScreeningCopyWithImpl<$Res>
+    implements $WatchlistScreeningCopyWith<$Res> {
+  _$WatchlistScreeningCopyWithImpl(this._self, this._then);
+
+  final WatchlistScreening _self;
+  final $Res Function(WatchlistScreening) _then;
+
+/// Create a copy of VerificationStatus
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? checksCompleted = null,Object? totalChecks = null,}) {
+  return _then(WatchlistScreening(
+checksCompleted: null == checksCompleted ? _self.checksCompleted : checksCompleted // ignore: cast_nullable_to_non_nullable
+as int,totalChecks: null == totalChecks ? _self.totalChecks : totalChecks // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
 }
 
 /// @nodoc
