@@ -5,6 +5,7 @@ import 'package:kycverify/features/kyc_verification/domain/models/kyc_session.da
 import 'package:kycverify/features/kyc_verification/domain/models/verification_event.dart';
 import 'package:kycverify/features/kyc_verification/domain/models/verification_status.dart';
 import 'package:kycverify/features/kyc_verification/presentation/models/kyc_verification_flow_args.dart';
+import 'package:kycverify/features/kyc_verification/presentation/widgets/glass_card.dart';
 
 class IdentityConfirmationScreen extends StatelessWidget {
   const IdentityConfirmationScreen({super.key, required this.args});
@@ -50,24 +51,24 @@ class IdentityConfirmationScreen extends StatelessWidget {
             const SizedBox(height: 8),
             const Text('Confirm this is the person you want to verify before the mock biometric step starts.'),
             const SizedBox(height: 24),
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
-              ),
+            GlassCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     children: [
-                      CircleAvatar(
-                        radius: 32,
-                        backgroundColor: AppColors.accent.withValues(alpha: 0.18),
-                        child: Text(
-                          identity.fullName.split(' ').map((part) => part.isEmpty ? '' : part[0]).take(2).join(),
-                          style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700),
+                      Hero(
+                        tag: 'profile_avatar',
+                        child: CircleAvatar(
+                          radius: 32,
+                          backgroundColor: AppColors.accent.withValues(alpha: 0.18),
+                          child: Material(
+                            type: MaterialType.transparency,
+                            child: Text(
+                              identity.fullName.split(' ').map((part) => part.isEmpty ? '' : part[0]).take(2).join(),
+                              style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700),
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(width: 16),

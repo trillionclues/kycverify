@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kycverify/app/theme/app_colors.dart';
@@ -10,6 +11,7 @@ import 'package:kycverify/features/kyc_verification/domain/models/verification_s
 import 'package:kycverify/features/kyc_verification/presentation/models/kyc_verification_flow_args.dart';
 import 'package:kycverify/features/kyc_verification/presentation/providers/kyc_verification_providers.dart';
 import 'package:kycverify/features/kyc_verification/presentation/utils/verification_copy.dart';
+import 'package:kycverify/features/kyc_verification/presentation/widgets/glass_card.dart';
 
 class VerificationProgressScreen extends ConsumerStatefulWidget {
   const VerificationProgressScreen({super.key, required this.args});
@@ -17,10 +19,12 @@ class VerificationProgressScreen extends ConsumerStatefulWidget {
   final KycVerificationFlowArgs args;
 
   @override
-  ConsumerState<VerificationProgressScreen> createState() => _VerificationProgressScreenState();
+  ConsumerState<VerificationProgressScreen> createState() =>
+      _VerificationProgressScreenState();
 }
 
-class _VerificationProgressScreenState extends ConsumerState<VerificationProgressScreen> {
+class _VerificationProgressScreenState
+    extends ConsumerState<VerificationProgressScreen> {
   StreamSubscription<KycSession>? _subscription;
   KycSession? _session;
   String? _error;
@@ -39,6 +43,8 @@ class _VerificationProgressScreenState extends ConsumerState<VerificationProgres
 
   void _start() {
     final repository = ref.read(kycVerificationRepositoryProvider);
+    final liveUpdateService = ref.read(liveUpdateServiceProvider);
+
     _subscription = repository
         .startVerification(
           sessionId: widget.args.sessionId,
@@ -53,10 +59,26 @@ class _VerificationProgressScreenState extends ConsumerState<VerificationProgres
             if (!mounted) {
               return;
             }
+            final oldStepIndex = _session?.status.stepIndex ?? -1;
             setState(() {
               _session = session;
               _error = null;
             });
+            if (session.status.stepIndex > oldStepIndex) {
+              HapticFeedback.lightImpact();
+            }
+
+            if (oldStepIndex == -1) {
+              liveUpdateService.startVerification(session);
+            } else if (session.isTerminal) {
+              liveUpdateService.endVerification(
+                session.sessionId,
+                approved: session.isApproved ?? false,
+              );
+            } else {
+              liveUpdateService.updateVerification(session);
+            }
+
             if (session.isTerminal) {
               context.go('/verification/result', extra: session);
             }
@@ -74,7 +96,8 @@ class _VerificationProgressScreenState extends ConsumerState<VerificationProgres
 
   @override
   Widget build(BuildContext context) {
-    final session = _session ??
+    final session =
+        _session ??
         KycSession(
           sessionId: widget.args.sessionId,
           userName: widget.args.previewIdentity.fullName,
@@ -92,7 +115,58 @@ class _VerificationProgressScreenState extends ConsumerState<VerificationProgres
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text(displayTitleFor(session.status), style: Theme.of(context).textTheme.headlineLarge),
+            GlassCard(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              borderRadius: 16,
+              child: Row(
+                children: [
+                  Hero(
+                    tag: 'profile_avatar',
+                    child: CircleAvatar(
+                      radius: 24,
+                      backgroundColor: AppColors.accent.withValues(alpha: 0.18),
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: Text(
+                          widget.args.previewIdentity.fullName
+                              .split(' ')
+                              .map((part) => part.isEmpty ? '' : part[0])
+                              .take(2)
+                              .join(),
+                          style: const TextStyle(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.args.previewIdentity.fullName,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        Text(
+                          '${widget.args.idType}: ${widget.args.idNumber}',
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: AppColors.textSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              displayTitleFor(session.status),
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
             const SizedBox(height: 6),
             Text('${displayProgressLabelFor(session.status)} steps complete'),
             const SizedBox(height: 20),
@@ -100,7 +174,9 @@ class _VerificationProgressScreenState extends ConsumerState<VerificationProgres
               borderRadius: BorderRadius.circular(999),
               child: LinearProgressIndicator(
                 minHeight: 8,
-                value: session.status.stepIndex / VerificationStatusProgress.totalSteps,
+                value:
+                    session.status.stepIndex /
+                    VerificationStatusProgress.totalSteps,
               ),
             ),
             const SizedBox(height: 16),
@@ -152,16 +228,23 @@ class _VerificationProgressScreenState extends ConsumerState<VerificationProgres
 
     return [
       for (final step in steps) ...[
-        _TimelineRow(
-          step: step,
-          state: _stateForStep(currentStep, step.index, session.status),
+        _StaggeredTimelineRow(
+          index: step.index,
+          child: _TimelineRow(
+            step: step,
+            state: _stateForStep(currentStep, step.index, session.status),
+          ),
         ),
         const SizedBox(height: 12),
       ],
     ];
   }
 
-  _TimelineState _stateForStep(int currentStep, int stepIndex, VerificationStatus status) {
+  _TimelineState _stateForStep(
+    int currentStep,
+    int stepIndex,
+    VerificationStatus status,
+  ) {
     if (currentStep > stepIndex) {
       return _TimelineState.completed;
     }
@@ -187,10 +270,7 @@ class _TimelineStep {
 enum _TimelineState { completed, current, pending }
 
 class _TimelineRow extends StatelessWidget {
-  const _TimelineRow({
-    required this.step,
-    required this.state,
-  });
+  const _TimelineRow({required this.step, required this.state});
 
   final _TimelineStep step;
   final _TimelineState state;
@@ -224,7 +304,10 @@ class _TimelineRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(step.label, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  step.label,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 4),
                 Text(step.subtitle),
               ],
@@ -232,10 +315,68 @@ class _TimelineRow extends StatelessWidget {
           ),
           Text(
             '#${step.index}',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: color),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: color),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _StaggeredTimelineRow extends StatefulWidget {
+  const _StaggeredTimelineRow({required this.child, required this.index});
+
+  final Widget child;
+  final int index;
+
+  @override
+  State<_StaggeredTimelineRow> createState() => _StaggeredTimelineRowState();
+}
+
+class _StaggeredTimelineRowState extends State<_StaggeredTimelineRow>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _fadeAnimation;
+  late final Animation<Offset> _slideAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+
+    _fadeAnimation = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOut,
+    );
+
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0.0, 0.2),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+
+    Future.delayed(Duration(milliseconds: widget.index * 100), () {
+      if (mounted) {
+        _controller.forward();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FadeTransition(
+      opacity: _fadeAnimation,
+      child: SlideTransition(position: _slideAnimation, child: widget.child),
     );
   }
 }

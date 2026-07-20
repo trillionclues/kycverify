@@ -15,13 +15,20 @@ class BiometricCaptureScreen extends StatefulWidget {
   State<BiometricCaptureScreen> createState() => _BiometricCaptureScreenState();
 }
 
-class _BiometricCaptureScreenState extends State<BiometricCaptureScreen> {
+class _BiometricCaptureScreenState extends State<BiometricCaptureScreen>
+    with SingleTickerProviderStateMixin {
   Timer? _timer;
   late final Duration _advanceDelay;
+  late final AnimationController _animationController;
 
   @override
   void initState() {
     super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 2),
+    )..repeat(reverse: true);
+
     _advanceDelay = Duration(seconds: 2 + Random().nextInt(2));
     _timer = Timer(_advanceDelay, () {
       if (!mounted) {
@@ -34,6 +41,7 @@ class _BiometricCaptureScreenState extends State<BiometricCaptureScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    _animationController.dispose();
     super.dispose();
   }
 
@@ -55,6 +63,7 @@ class _BiometricCaptureScreenState extends State<BiometricCaptureScreen> {
               AspectRatio(
                 aspectRatio: 0.9,
                 child: Container(
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(28),
                     gradient: const LinearGradient(
@@ -75,15 +84,56 @@ class _BiometricCaptureScreenState extends State<BiometricCaptureScreen> {
                           child: Icon(Icons.person_rounded, size: 220, color: Colors.white),
                         ),
                       ),
-                      Center(
-                        child: Container(
-                          width: 220,
-                          height: 280,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(120),
-                            border: Border.all(color: AppColors.success, width: 2),
-                          ),
-                        ),
+                      AnimatedBuilder(
+                        animation: _animationController,
+                        builder: (context, child) {
+                          final scale = 1.0 + 0.03 * sin(_animationController.value * pi);
+                          final opacity = 0.4 + 0.6 * sin(_animationController.value * pi);
+                          return Center(
+                            child: Transform.scale(
+                              scale: scale,
+                              child: Container(
+                                width: 220,
+                                height: 280,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(120),
+                                  border: Border.all(
+                                    color: AppColors.success.withValues(alpha: opacity),
+                                    width: 2.5,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.success.withValues(alpha: opacity * 0.2),
+                                      blurRadius: 12,
+                                      spreadRadius: 2,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      AnimatedBuilder(
+                        animation: _animationController,
+                        builder: (context, child) {
+                          return Align(
+                            alignment: Alignment(0.0, -1.0 + (_animationController.value * 2.0)),
+                            child: Container(
+                              height: 3,
+                              decoration: BoxDecoration(
+                                color: AppColors.success,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: AppColors.success.withValues(alpha: 0.8),
+                                    blurRadius: 10,
+                                    spreadRadius: 3,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
                       ),
                       Align(
                         alignment: Alignment.bottomCenter,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kycverify/features/kyc_verification/presentation/models/kyc_verification_flow_args.dart';
+import 'package:kycverify/features/kyc_verification/presentation/widgets/glass_card.dart';
 
 class IdInputScreen extends StatefulWidget {
   const IdInputScreen({super.key});
@@ -63,36 +64,43 @@ class _IdInputScreenState extends State<IdInputScreen> {
             const SizedBox(height: 8),
             const Text('Choose a document type, then enter the number exactly as shown on the card.'),
             const SizedBox(height: 24),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: ['NIN', 'BVN', 'Passport']
-                  .map(
-                    (type) => ChoiceChip(
-                      selected: _idType == type,
-                      label: Text(type),
-                      onSelected: (_) => setState(() => _idType = type),
+            GlassCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: ['NIN', 'BVN', 'Passport']
+                        .map(
+                          (type) => ChoiceChip(
+                            selected: _idType == type,
+                            label: Text(type),
+                            onSelected: (_) => setState(() => _idType = type),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 20),
+                  Form(
+                    key: _formKey,
+                    child: TextFormField(
+                      controller: _idController,
+                      validator: _validator,
+                      keyboardType: _isPassport ? TextInputType.text : TextInputType.number,
+                      textInputAction: TextInputAction.done,
+                      onFieldSubmitted: (_) => _continue(),
+                      decoration: InputDecoration(
+                        labelText: 'ID number',
+                        helperText: switch (_idType) {
+                          'NIN' => '11 digits',
+                          'BVN' => '11 digits',
+                          _ => '9 alphanumeric characters',
+                        },
+                      ),
                     ),
-                  )
-                  .toList(),
-            ),
-            const SizedBox(height: 24),
-            Form(
-              key: _formKey,
-              child: TextFormField(
-                controller: _idController,
-                validator: _validator,
-                keyboardType: _isPassport ? TextInputType.text : TextInputType.number,
-                textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _continue(),
-                decoration: InputDecoration(
-                  labelText: 'ID number',
-                  helperText: switch (_idType) {
-                    'NIN' => '11 digits',
-                    'BVN' => '11 digits',
-                    _ => '9 alphanumeric characters',
-                  },
-                ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 24),
@@ -100,7 +108,7 @@ class _IdInputScreenState extends State<IdInputScreen> {
               onPressed: _continue,
               child: const Text('Continue'),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             Text(
               'This demo uses a placeholder identity preview before the mock repository starts.',
               style: Theme.of(context).textTheme.bodySmall,
