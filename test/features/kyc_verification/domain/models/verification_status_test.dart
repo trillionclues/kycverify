@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kycverify/core/constants/kyc_enums.dart';
 import 'package:kycverify/features/kyc_verification/domain/models/verification_status.dart';
@@ -7,7 +5,7 @@ import 'package:kycverify/features/kyc_verification/domain/models/verification_s
 void main() {
   group('VerificationStatus', () {
     test('Submitted carries idNumber, idType, timestamp', () {
-      final timestamp = DateTime(2026, 1, 1);
+      // final timestamp = DateTime(2026, 1, 1);
       final status = VerificationStatus.submitted(
         idNumber: '12345678901',
         idType: 'NIN',

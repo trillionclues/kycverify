@@ -165,6 +165,7 @@ class KycVerificationRepositoryImpl implements KycVerificationRepository {
       );
       biometricResult.when(
         ok: (confidence) {
+          biometricConfidence = confidence;
           emitStatus(
             VerificationStatus.biometricVerification(
               biometricType: biometricType,

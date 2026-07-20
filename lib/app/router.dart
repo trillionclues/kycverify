@@ -1,38 +1,56 @@
-import 'package:flutter/material.dart';
+
 import 'package:go_router/go_router.dart';
+import 'package:kycverify/features/kyc_verification/domain/models/kyc_session.dart';
+import 'package:kycverify/features/kyc_verification/presentation/models/kyc_verification_flow_args.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/biometric_capture_screen.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/home_screen.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/id_input_screen.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/identity_confirmation_screen.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/splash_screen.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/verification_progress_screen.dart';
+import 'package:kycverify/features/kyc_verification/presentation/screens/verification_result_screen.dart';
 
 final router = GoRouter(
     initialLocation: '/',
     routes: [
       GoRoute(
         path: '/',
-        builder: (context, state) => const _PlaceholderScreen(label: 'Splash'),
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const _PlaceholderScreen(label: 'Onboarding'),
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         path: '/verification',
-        builder: (context, state) => const _PlaceholderScreen(label: 'Verification'),
+        builder: (context, state) => const IdInputScreen(),
+      ),
+      GoRoute(
+        path: '/verification/confirm',
+        builder: (context, state) => IdentityConfirmationScreen(
+          args: state.extra! as KycVerificationFlowArgs,
+        ),
+      ),
+      GoRoute(
+        path: '/verification/capture',
+        builder: (context, state) => BiometricCaptureScreen(
+          args: state.extra! as KycVerificationFlowArgs,
+        ),
+      ),
+      GoRoute(
+        path: '/verification/progress',
+        builder: (context, state) => VerificationProgressScreen(
+          args: state.extra! as KycVerificationFlowArgs,
+        ),
+      ),
+      GoRoute(
+        path: '/verification/result',
+        builder: (context, state) => VerificationResultScreen(
+          session: state.extra! as KycSession,
+        ),
       ),
       GoRoute(
         path: '/home',
-        builder: (context, state) => const _PlaceholderScreen(label: 'Home'),
+        builder: (context, state) => const HomeScreen(),
       ),
     ]);
-
-
-class _PlaceholderScreen extends StatelessWidget {
-  final String label;
-  const _PlaceholderScreen({required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(label, style: Theme.of(context).textTheme.headlineLarge),
-      ),
-    );
-  }
-}
