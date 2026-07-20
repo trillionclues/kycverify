@@ -15,7 +15,7 @@ class SplashScreen extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: [
               AppColors.background,
-              Color(0xFF101735),
+              Color(0xFF121214),
               AppColors.surface,
             ],
           ),
@@ -36,8 +36,11 @@ class SplashScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.accent.withValues(alpha: 0.35)),
-                        gradient: const RadialGradient(
-                          colors: [Color(0xFF223A72), AppColors.surface],
+                        gradient: RadialGradient(
+                          colors: [
+                            AppColors.accent.withValues(alpha: 0.15),
+                            AppColors.surface,
+                          ],
                         ),
                       ),
                       child: const Icon(

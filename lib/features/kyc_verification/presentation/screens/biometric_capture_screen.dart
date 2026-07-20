@@ -69,12 +69,12 @@ class _BiometricCaptureScreenState extends State<BiometricCaptureScreen>
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [
-                        Color(0xFF1D2340),
-                        Color(0xFF0E1328),
+                    colors: [
+                        Color(0xFF1C1C1F),
+                        Color(0xFF101012),
                       ],
                     ),
-                    border: Border.all(color: AppColors.accent.withValues(alpha: 0.4)),
+                    border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
                   ),
                   child: Stack(
                     children: [

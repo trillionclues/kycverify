@@ -293,7 +293,12 @@ class _TimelineRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+        border: Border.all(
+          color: state == _TimelineState.current
+              ? AppColors.accent.withValues(alpha: 0.35)
+              : Colors.white.withValues(alpha: 0.06),
+          width: state == _TimelineState.current ? 1.5 : 1.0,
+        ),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

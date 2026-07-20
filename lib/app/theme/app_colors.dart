@@ -3,11 +3,11 @@ import 'dart:ui';
 class AppColors {
   AppColors._();
 
-  static const background = Color(0xFF0A0E27);
-  static const surface = Color(0xFF1A1A2E);
-  static const accent = Color(0xFF4A90FF);
+  static const background = Color(0xFF0D0D0D);
+  static const surface = Color(0xFF18181A);
+  static const accent = Color(0xFFF7A600);
   static const success = Color(0xFF00C48C);
   static const error = Color(0xFFFF4757);
   static const textPrimary = Color(0xFFFFFFFF);
-  static const textSecondary = Color(0xFF8892B0);
+  static const textSecondary = Color(0xFF8E8E93);
 }
